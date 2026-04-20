@@ -1,0 +1,29 @@
+# OccupancyNet Training Configuration
+# =====================================
+
+run_name: "occupancy-net-v1"
+
+# Data
+data_root: "data/"
+seq_len: 4
+img_h: 384
+img_w: 640
+bev_h: 64
+bev_w: 64
+
+# Model
+feat_channels: 256
+pretrained: true
+
+# Training
+epochs: 50
+batch_size: 4
+num_workers: 4
+lr: 3.0e-4
+weight_decay: 1.0e-4
+
+# Loss — higher weight for rare classes (vehicle, ped, cyclist)
+class_weights: [0.2, 2.0, 3.5, 3.5, 1.0]
+
+# Output
+checkpoint_dir: "checkpoints/"
